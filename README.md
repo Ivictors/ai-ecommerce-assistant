@@ -1,25 +1,27 @@
-# AI E-Commerce Assistant
+# Assistente de E-commerce com IA
 
-AI-assisted e-commerce monorepo built with Quarkus, Angular, PostgreSQL,
-pgvector, LangChain4j, and NVIDIA NIM Cloud.
+Monorepo de e-commerce assistido por IA, construído com Quarkus, Angular,
+PostgreSQL, pgvector, LangChain4j e NVIDIA NIM Cloud.
 
-The project demonstrates how to integrate an LLM into a deterministic
-application without allowing the model to become the source of truth for
-prices, inventory, authorization, payments, or order state.
+## Por que este projeto existe
 
-## Current capabilities
+O projeto demonstra como integrar um LLM a uma aplicação determinística sem
+permitir que o modelo seja a fonte de verdade para preços, estoque,
+autorização, pagamentos ou estado dos pedidos.
 
-The project provides administrator bootstrap, user registration, Argon2id password
+## O que o projeto é
+
+O projeto oferece inicialização de administrador, cadastro de usuários, hash de senhas com Argon2id,
 hashing, RSA-signed JWT access tokens, role-based authorization, conversation
 ownership, product and order consultation, structured chat responses, scoped
 RAG documents, Angular screens, correlation IDs, health endpoints, Micrometer
 metrics, Prometheus/Grafana dashboards, OpenTelemetry/Jaeger tracing, JaCoCo
 coverage reporting, CI quality gates, and local container definitions.
 
-Refresh tokens, password recovery, checkout, payments, advanced inventory,
-promotions, returns, and reports are not implemented and are tracked separately.
+Rotação de refresh tokens, recuperação de senha, checkout, pagamentos, estoque avançado,
+promoções, devoluções e relatórios ainda não estão implementados.
 
-## Architecture
+## Arquitetura
 
 ```mermaid
 flowchart TD
@@ -35,11 +37,11 @@ flowchart TD
     AI --> O[NVIDIA NIM Cloud]
 ```
 
-The dependency direction is `presentation -> application -> domain`.
-Infrastructure implements persistence, security, and AI integration ports.
-AI tools delegate to application services instead of accessing the database directly.
+O fluxo de dependências é `presentation -> application -> domain`.
+A infraestrutura implementa as portas de persistência, segurança e integração de IA.
+As ferramentas de IA delegam aos serviços de aplicação, sem acessar o banco diretamente.
 
-## Technology
+## Tecnologias
 
 - Java 21 and Quarkus 3.40.1 LTS;
 - REST, Jackson, Hibernate ORM/Panache, Bean Validation, and Flyway;
@@ -48,7 +50,7 @@ AI tools delegate to application services instead of accessing the database dire
 - LangChain4j with NVIDIA NIM Cloud for chat and the existing embedding provider;
 - Angular 22, TypeScript 6, RxJS, Vitest, and npm 11.
 
-## Prerequisites and secrets
+## Pré-requisitos e configuração segura
 
 - JDK 21;
 - Docker Desktop and Docker Compose;
@@ -56,15 +58,15 @@ AI tools delegate to application services instead of accessing the database dire
 - an NVIDIA API key for live AI flows;
 - locally generated RSA keys for JWT signing and verification.
 
-Never commit `.env`, credentials, access tokens, private keys, or API keys.
-The repository intentionally does not provide a tracked `.env.example` file.
+Nunca versione `.env`, credenciais, tokens de acesso, chaves privadas ou chaves de API.
+Os valores abaixo são apenas placeholders locais e não devem ser substituídos por segredos reais no README.
 
 Chat uses NVIDIA NIM Cloud through LangChain4j's OpenAI-compatible adapter.
 This keeps the application code and `/api/chat` contract provider
 agnostic. Embeddings remain unchanged because existing pgvector data uses a
 1536-dimensional schema; changing embeddings is a separate future migration.
 
-Create an untracked `.env` file at the repository root:
+Crie um arquivo `.env` não versionado na raiz:
 
 ```dotenv
 POSTGRES_DB=ecommerce
@@ -78,7 +80,7 @@ For local JWT signing, provide the RSA key files expected by the backend
 `JWT_PRIVATE_KEY_LOCATION` and `JWT_PUBLIC_KEY_LOCATION`. The container stack
 uses `JWT_KEYS_DIR` to mount those files read-only.
 
-## Local execution
+## Como executar localmente
 
 Start and stop PostgreSQL with:
 
@@ -87,7 +89,7 @@ docker compose up -d
 docker compose down
 ```
 
-Run the backend on Windows:
+Execute o backend no Windows:
 
 ```powershell
 cd backend/ai-ecommerce-assistant
@@ -102,7 +104,7 @@ created through the protected CLI command, not a public HTTP endpoint:
 ./mvnw.cmd quarkus:run -Dquarkus.args="--test-user"
 ```
 
-Run the frontend with:
+Execute o frontend com:
 
 ```powershell
 cd frontend/ai-ecommerce-assistant
@@ -112,7 +114,7 @@ npm start
 
 The frontend is available at `http://localhost:4200`.
 
-## Container stack
+## Execução com contêineres
 
 The `docker-compose.mvp.yml` stack requires external database credentials,
 `NVIDIA_API_KEY`, and `JWT_KEYS_DIR`.
@@ -127,7 +129,7 @@ docker compose -f docker-compose.mvp.yml up -d
 
 The backend health endpoints are `/q/health/live` and `/q/health/ready`.
 
-## Observability locally
+## Observabilidade local
 
 The backend exports Micrometer metrics in Prometheus format at
 `http://localhost:8080/q/metrics`. Start the local Prometheus and Grafana
@@ -163,7 +165,7 @@ added to spans. Test execution disables trace export so the automated suite
 remains independent of a running Jaeger instance; the local Jaeger stack is
 used for development and smoke validation.
 
-## Main HTTP contracts
+## Principais contratos HTTP
 
 | Method | Route | Purpose |
 | --- | --- | --- |
@@ -185,7 +187,7 @@ used for development and smoke validation.
 The detailed contract is maintained in `specs/CONTRACT.md` and the relevant
 feature specifications under `.specs/`.
 
-## Validation status
+## Status da validação
 
 The latest local validation recorded in the repository is:
 
@@ -239,13 +241,13 @@ placeholders and do not make live model calls.
 Run backend tests from `backend/ai-ecommerce-assistant`:
 
 ```powershell
-# Unit tests; does not require PostgreSQL
+# Testes unitários; não exigem PostgreSQL
 .\mvnw.cmd test
 
-# Database-backed integration tests; requires PostgreSQL/pgvector
+# Testes de integração com banco; exigem PostgreSQL/pgvector
 .\mvnw.cmd -Pintegration-tests test
 
-# All Quarkus tests in the Surefire-based validation profile
+# Todos os testes Quarkus no perfil de validação baseado em Surefire
 .\mvnw.cmd -Pfull-validation verify
 ```
 
@@ -255,7 +257,7 @@ filtering. The `integration-tests` profile includes those classes deliberately.
 Failsafe remains reserved for future `@QuarkusIntegrationTest` execution of the
 packaged application.
 
-## Engineering workflow
+## Fluxo de engenharia
 
 The repository uses a lightweight issue-driven workflow for ongoing work. Each
 issue defines its scope and acceptance criteria, changes are
@@ -264,7 +266,7 @@ Commit. Existing specifications remain historical project context; new work
 does not create additional SLDD artifacts. Do not deploy production from this
 workflow.
 
-## Repository structure
+## Estrutura do repositório
 
 ```text
 backend/ai-ecommerce-assistant/  Quarkus application
@@ -277,7 +279,7 @@ docker-compose.observability.yml Prometheus and Grafana
 docker-compose.tracing.yml       Jaeger and OTLP collector
 ```
 
-## Status
+## Estado atual
 
 The project is ready for repository-level review and local demonstration.
 Official production delivery is not authorized yet. Production hardening,
