@@ -44,4 +44,3 @@ external tools or side effects.
   proposed;
 - no secrets or external credentials were introduced;
 - unrelated local changes were kept outside the staged scope.
-

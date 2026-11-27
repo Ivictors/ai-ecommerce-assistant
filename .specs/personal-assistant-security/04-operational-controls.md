@@ -88,4 +88,3 @@ demonstrate:
 The automated suite must use stubs/fakes for providers. Network smoke tests,
 when required, must be isolated from the deterministic test suite and must not
 use production credentials or private content.
-

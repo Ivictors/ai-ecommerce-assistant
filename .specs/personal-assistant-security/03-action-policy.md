@@ -114,4 +114,3 @@ This policy is enforced by application services and integration ports. REST
 resources translate transport data, tools translate model interaction, and
 providers perform external calls; none of those adapters may independently
 weaken or replace this policy.
-

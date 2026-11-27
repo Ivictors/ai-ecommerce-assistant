@@ -69,4 +69,3 @@ The following must remain true for every valid operation:
 
 These risks require operational controls and future hardening; they are not
 reasons to weaken the application-side authorization boundary.
-

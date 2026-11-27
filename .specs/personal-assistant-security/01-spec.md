@@ -91,4 +91,3 @@ The first release remains single-owner and local-first. It does not permit:
 
 The detailed threat matrix and action policy are defined in the following
 documents in this directory.
-
