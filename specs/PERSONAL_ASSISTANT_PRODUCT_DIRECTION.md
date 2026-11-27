@@ -21,6 +21,16 @@ assistance.
 - monitoring of explicitly selected X and blog sources;
 - email reading, prioritization, notifications, drafts, and confirmed sending.
 
+The initial interest map includes studies and projects, entrepreneurship, AI,
+communication and charisma, positioning and power, career development,
+cybersecurity and authorized penetration testing, relationships, books, and
+investments. These are extensible domain modules, not separate assistants or
+hardcoded prompt branches.
+
+Each domain may define goals, preferred sources, vocabulary, memory policy,
+allowed tools, output style, and safety restrictions. Cross-domain questions
+must expose assumptions and remain subject to the common sandbox policy.
+
 ## Safety boundary
 
 The assistant is not an authority over external systems. It may suggest or
@@ -54,8 +64,9 @@ implemented for the personal-assistant product.
 1. Define the product contract and success metrics (#68).
 2. Define the sandbox threat model and action policy (#69).
 3. Establish the personal workspace and ownership model (#70).
-4. Implement the assistant tools (#71–#77).
-5. Build orchestration and approval flow (#78).
-6. Build the personal assistant workspace (#79).
-7. Evaluate quality, privacy, and reliability (#80).
-8. Prepare controlled production delivery (#81).
+4. Model extensible interest and domain modules (#82).
+5. Implement the assistant tools (#71–#77).
+6. Build orchestration and approval flow (#78).
+7. Build the personal assistant workspace (#79).
+8. Evaluate quality, privacy, and reliability (#80).
+9. Prepare controlled production delivery (#81).
