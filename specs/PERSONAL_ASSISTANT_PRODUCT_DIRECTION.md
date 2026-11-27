@@ -1,7 +1,8 @@
 # Personal Assistant Product Direction
 
-Status: proposed direction. The contract is not implementation authority until
-issue #68 is approved.
+Status: approved product direction for the first planning cycle. The contract
+is the product baseline; individual capabilities remain unimplemented until
+their roadmap issues are delivered.
 
 ## Product intent
 
@@ -10,6 +11,60 @@ personal assistant running inside a controlled sandbox for one owner. The
 assistant is intended to help with research, planning, English practice, idea
 refinement, usage transparency, selected trend monitoring, and email
 assistance.
+
+## Product contract
+
+The first product is a local-first, single-owner assistant operating inside a
+controlled sandbox. The owner is the only user and the only authority allowed
+to approve side effects. A future private deployment may be considered, but a
+public multi-user product is outside this contract.
+
+The assistant must classify every capability result as one of these action
+levels:
+
+- `INFORMATIONAL`: returns information without changing external state;
+- `SUGGESTED`: recommends an action for the owner to evaluate;
+- `DRAFT`: prepares content or a change without applying it;
+- `AWAITING_CONFIRMATION`: a side effect is ready but blocked until the owner
+  explicitly approves it;
+- `EXECUTED`: an approved side effect was applied and audited;
+- `REJECTED`: the owner or a policy rejected the action;
+- `FAILED`: the action could not be completed, with the reason exposed without
+  leaking secrets or private content.
+
+Capability boundaries for the first product are:
+
+| Capability | Allowed first behavior | Explicit boundary |
+| --- | --- | --- |
+| Web research | Search public DuckDuckGo results and return attributed sources | No arbitrary browsing, login, scraping bypass, or external mutation |
+| Agenda | Read an approved schedule and suggest or draft changes | Create, update, and delete require owner confirmation |
+| English coaching | Converse, correct, explain, and propose exercises | No claim of professional certification or hidden learning memory |
+| Idea refinement | Structure, question, compare, and draft ideas | Never execute a business, financial, or operational decision automatically |
+| Usage tracking | Report provider usage and clearly label estimates | Never fabricate missing token or cost data |
+| Trends | Read owner-selected public feeds or approved APIs | No unofficial X scraping or source registration without approval |
+| Email assistance | Read, classify, notify, and draft | Sending, deleting, forwarding, or changing mailbox state requires confirmation |
+
+The first-release success metrics are operational acceptance targets, not
+claims that the current implementation already satisfies them:
+
+- every external side effect has an explicit owner confirmation and an audit
+  event;
+- no secret, access token, password, or unnecessary private content is present
+  in logs, telemetry, fixtures, or error responses;
+- research results expose a source URL and retrieval time, or explicitly state
+  that no source was available;
+- usage records distinguish provider-reported values from estimates and never
+  invent missing data;
+- owner-owned memory and preferences can be inspected and removed;
+- unauthorized workspace access is rejected server-side;
+- automated tests run without external network access, while live provider
+  checks are isolated as smoke tests;
+- empty, partial, provider, authorization, and policy failures are distinct to
+  the caller.
+
+This issue changes product scope and documentation only. It does not add API
+endpoints, database migrations, external credentials, or assistant tools.
+Those changes require the subsequent issues and their own acceptance tests.
 
 ## Initial capabilities
 

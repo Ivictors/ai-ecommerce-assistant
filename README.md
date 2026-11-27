@@ -12,8 +12,8 @@ will support web research, agenda organization, English coaching, idea
 refinement, token usage, selected trend monitoring, and email assistance.
 
 The active direction is documented in
-[`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`](specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md)
-and is being defined through GitHub issues #68–#81. These capabilities are
+[`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`](specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md).
+The active roadmap includes issues #68 through #82; these capabilities are
 planned and are not all implemented yet.
 
 ## Por que este projeto existe
@@ -210,16 +210,17 @@ The latest local validation recorded in the repository is:
 - frontend `npm run typecheck` and `npm run format:check`: passed;
 - backend `mvnw.cmd -Pfull-validation verify`: 120 tests passed, 0 failed;
 - backend JaCoCo reports are generated during validation and uploaded by CI;
-- browser acceptance and live NVIDIA/RAG validation remain pending in issues
-  [#50](https://github.com/Ivictors/ai-ecommerce-assistant/issues/50) and
-  [#57](https://github.com/Ivictors/ai-ecommerce-assistant/issues/57);
+- browser acceptance and live provider validation remain pending in the
+  assistant evaluation issue
+  [#80](https://github.com/Ivictors/ai-ecommerce-assistant/issues/80);
 - the authentication interface is implemented, with manual desktop and mobile
-  review pending in issue
-  [#58](https://github.com/Ivictors/ai-ecommerce-assistant/issues/58).
+  review retained as historical e-commerce validation; the new personal
+  assistant workspace is planned in
+  [#79](https://github.com/Ivictors/ai-ecommerce-assistant/issues/79).
 
 The current Maven profile executes database-backed integration tests through
 Surefire and intentionally skips Failsafe integration-test execution. Browser
-manual acceptance and live AI/RAG quality validation are tracked in issue #50;
+manual acceptance and live assistant quality validation are tracked in issue #80;
 test execution separation was implemented in issue #52. OpenTelemetry export
 is disabled in the test profile so automated tests do not require Jaeger or
 network access.
@@ -298,4 +299,4 @@ docker-compose.tracing.yml       Jaeger and OTLP collector
 The e-commerce foundation is suitable for repository-level review and local
 demonstration. The personal-assistant product is not production-ready yet.
 Product definition, sandbox security, workspace ownership, integrations,
-quality evaluation, and controlled delivery remain tracked in issues #68–#81.
+quality evaluation, and controlled delivery remain tracked in issues #68–#82.

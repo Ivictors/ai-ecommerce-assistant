@@ -6,7 +6,7 @@ This repository contains a personal assistant sandbox built with Java 21,
 Quarkus, PostgreSQL/pgvector, LangChain4j, NVIDIA NIM Cloud, Flyway, Docker,
 and an Angular frontend. The existing e-commerce implementation is historical
 foundation code; the active product direction is defined in
-`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and issues #68–#81.
+`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and issues #68–#82.
 
 This is not a CRUD tutorial project or an unrestricted autonomous-agent demo.
 
@@ -22,6 +22,9 @@ applying software engineering practices such as:
 - security by design;
 - observability;
 - controlled AI integration.
+
+The active roadmap also includes issue #82, which defines extensible interest
+and domain modules.
 
 Agents working in this repository must preserve these principles.
 
