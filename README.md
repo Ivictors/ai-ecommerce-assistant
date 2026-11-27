@@ -1,7 +1,20 @@
-# Assistente de E-commerce com IA
+# Personal Assistant Sandbox
 
 Monorepo de e-commerce assistido por IA, construído com Quarkus, Angular,
 PostgreSQL, pgvector, LangChain4j e NVIDIA NIM Cloud.
+
+## Current product direction
+
+The repository started as an AI-assisted e-commerce project. Its implemented
+e-commerce MVP is now historical foundation code while the product direction
+is being remapped to a private assistant for one owner. The target assistant
+will support web research, agenda organization, English coaching, idea
+refinement, token usage, selected trend monitoring, and email assistance.
+
+The active direction is documented in
+[`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`](specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md)
+and is being defined through GitHub issues #68–#81. These capabilities are
+planned and are not all implemented yet.
 
 ## Por que este projeto existe
 
@@ -273,6 +286,7 @@ backend/ai-ecommerce-assistant/  Quarkus application
 frontend/ai-ecommerce-assistant/ Angular application
 specs/                           contracts and development process
 .specs/                          feature specifications and evidence
+specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md  proposed assistant direction
 docker-compose.yml               PostgreSQL and pgvector
 docker-compose.mvp.yml           local three-service container stack
 docker-compose.observability.yml Prometheus and Grafana
@@ -281,7 +295,7 @@ docker-compose.tracing.yml       Jaeger and OTLP collector
 
 ## Estado atual
 
-The project is ready for repository-level review and local demonstration.
-Official production delivery is not authorized yet. Production hardening,
-browser/live-provider acceptance, refresh-token lifecycle, password recovery,
-and transactional commerce remain tracked in GitHub Issues.
+The e-commerce foundation is suitable for repository-level review and local
+demonstration. The personal-assistant product is not production-ready yet.
+Product definition, sandbox security, workspace ownership, integrations,
+quality evaluation, and controlled delivery remain tracked in issues #68–#81.

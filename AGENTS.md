@@ -1,15 +1,17 @@
-# AI E-Commerce Assistant — Agent Guidelines
+# Personal Assistant Sandbox — Agent Guidelines
 
 ## 1. Purpose
 
-This repository contains an AI-assisted e-commerce platform built with Java 21,
-Quarkus, PostgreSQL/pgvector, LangChain4j, OpenAI, Flyway, Docker, and an Angular
-frontend.
+This repository contains a personal assistant sandbox built with Java 21,
+Quarkus, PostgreSQL/pgvector, LangChain4j, NVIDIA NIM Cloud, Flyway, Docker,
+and an Angular frontend. The existing e-commerce implementation is historical
+foundation code; the active product direction is defined in
+`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and issues #68–#81.
 
-This is not a CRUD tutorial project.
+This is not a CRUD tutorial project or an unrestricted autonomous-agent demo.
 
-The project is intended to model a realistic e-commerce domain while applying
-software engineering practices such as:
+The project is intended to model a trustworthy personal assistant while
+applying software engineering practices such as:
 
 - requirements-driven development;
 - explicit domain modeling;
@@ -32,9 +34,10 @@ Before implementing or modifying behavior, read:
 1. `specs/SPEC_DRIVEN_DEVELOPMENT.md`
 2. `specs/CONTRACT.md`
 3. `specs/GUARDRAILS.md`
-4. the specification related to the feature being modified;
-5. existing tests;
-6. existing implementation.
+4. `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and its approved issues;
+5. the specification related to the feature being modified;
+6. existing tests;
+7. existing implementation.
 
 Priority when information conflicts:
 

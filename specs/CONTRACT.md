@@ -1,4 +1,10 @@
-# Domain Contract
+# Legacy E-Commerce Domain Contract
+
+> This document describes the former e-commerce MVP. It is retained as
+> historical implementation context and is not the active product contract.
+> The personal-assistant direction is proposed in
+> `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and will become authoritative
+> only after issue #68 is approved.
 
 ## 1. Purpose
 
