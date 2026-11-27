@@ -95,7 +95,9 @@ provider access must be auditable, scoped to the owner's workspace, and
 revocable.
 
 Web pages, feeds, emails, documents, and model outputs are untrusted input.
-They must not grant permissions or override application rules.
+They must not grant permissions or override application rules. The detailed
+threat model and action policy are maintained in
+`.specs/personal-assistant-security/`.
 
 ## First-release non-goals
 

@@ -287,7 +287,7 @@ backend/ai-ecommerce-assistant/  Quarkus application
 frontend/ai-ecommerce-assistant/ Angular application
 specs/                           contracts and development process
 .specs/                          feature specifications and evidence
-specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md  proposed assistant direction
+specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md  approved assistant direction
 docker-compose.yml               PostgreSQL and pgvector
 docker-compose.mvp.yml           local three-service container stack
 docker-compose.observability.yml Prometheus and Grafana

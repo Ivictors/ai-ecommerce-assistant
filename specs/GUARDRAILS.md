@@ -1,10 +1,10 @@
 # Engineering Guardrails
 
 > The e-commerce-specific rules in this document are retained as historical
-> safeguards for the existing foundation. The active personal-assistant
-> safety direction is proposed in
-> `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and issue #69. No external
-> side-effecting capability may be implemented until that policy is approved.
+> safeguards for the existing foundation. The active personal-assistant safety
+> direction is defined in `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and
+> `.specs/personal-assistant-security/`. External side-effecting capability
+> remains prohibited unless it complies with that approved policy.
 
 ## 1. Purpose
 

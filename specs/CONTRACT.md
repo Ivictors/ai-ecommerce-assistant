@@ -2,9 +2,10 @@
 
 > This document describes the former e-commerce MVP. It is retained as
 > historical implementation context and is not the active product contract.
-> The personal-assistant direction is proposed in
-> `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md` and will become authoritative
-> only after issue #68 is approved.
+> The personal-assistant direction is the active product contract in
+> `specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`. The security boundary is
+> defined in `.specs/personal-assistant-security/` and issue #69. This document
+> remains historical e-commerce context.
 
 ## 1. Purpose
 
