@@ -1,85 +1,100 @@
 # Personal Assistant Sandbox
 
-Monorepo de e-commerce assistido por IA, construído com Quarkus, Angular,
-PostgreSQL, pgvector, LangChain4j e NVIDIA NIM Cloud.
+Sandbox de um assistente pessoal orientado por IA, executado inicialmente de
+forma local e destinado a um único proprietário. O projeto usa Quarkus,
+Angular, PostgreSQL/pgvector, LangChain4j e NVIDIA NIM Cloud.
 
-## Current product direction
+## Direção atual
 
-The repository started as an AI-assisted e-commerce project. Its implemented
-e-commerce MVP is now historical foundation code while the product direction
-is being remapped to a private assistant for one owner. The target assistant
-will support web research, agenda organization, English coaching, idea
-refinement, token usage, selected trend monitoring, and email assistance.
+O repositório começou como um e-commerce assistido por IA. O e-commerce
+continua disponível como fundação histórica e código de referência, mas não é
+mais o produto-alvo.
 
-The active direction is documented in
+O objetivo atual é construir um assistente pessoal para ajudar o proprietário
+com estudos e projetos, empreendedorismo, carreira, IA, comunicação, carisma,
+posicionamento, cibersegurança autorizada, relacionamentos, livros,
+investimentos, pesquisa na web, agenda, inglês, refinamento de ideias, uso de
+tokens, tendências e e-mails.
+
+As capacidades estão sendo desenvolvidas por issues. As issues #68 e #69 já
+foram concluídas; as ferramentas do assistente ainda não estão todas
+implementadas. A próxima etapa é a
+[#70 — workspace pessoal e ownership](https://github.com/Ivictors/ai-ecommerce-assistant/issues/70).
+
+O contrato do produto está em
 [`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`](specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md).
-The active roadmap includes issues #68 through #82; these capabilities are
-planned and are not all implemented yet.
+O modelo de ameaças e a política de ações estão em
+[`.specs/personal-assistant-security/`](.specs/personal-assistant-security/).
 
-## Por que este projeto existe
+## Princípios
 
-O projeto demonstra como integrar um LLM a uma aplicação determinística sem
-permitir que o modelo seja a fonte de verdade para preços, estoque,
-autorização, pagamentos ou estado dos pedidos.
+- primeira versão local-first e single-owner;
+- autorização decidida pelo backend, nunca pelo LLM;
+- páginas, e-mails, feeds, documentos e respostas do modelo são entradas não
+  confiáveis;
+- efeitos externos exigem autorização e, quando aplicável, confirmação
+  explícita do proprietário;
+- credenciais, tokens e dados privados não entram em prompts, logs ou respostas;
+- ferramentas de IA delegam para serviços de aplicação e não acessam o banco
+  diretamente;
+- testes automatizados não dependem de rede ou credenciais reais;
+- cada mudança relevante é trabalhada por issue e commit Conventional Commit.
 
-## O que o projeto é
+## O que já existe
 
-O projeto oferece inicialização de administrador, cadastro de usuários, hash de senhas com Argon2id,
-hashing, RSA-signed JWT access tokens, role-based authorization, conversation
-ownership, product and order consultation, structured chat responses, scoped
-RAG documents, Angular screens, correlation IDs, health endpoints, Micrometer
-metrics, Prometheus/Grafana dashboards, OpenTelemetry/Jaeger tracing, JaCoCo
-coverage reporting, CI quality gates, and local container definitions.
+A fundação atual contém autenticação com Argon2id, JWT RSA, autorização por
+papéis, ownership de conversas e pedidos, catálogo, consulta de pedidos,
+respostas estruturadas no chat, documentos RAG com escopos, integração
+LangChain4j com NVIDIA NIM Cloud, frontend Angular legado, IDs de correlação,
+health checks, métricas Micrometer, dashboards Prometheus/Grafana, tracing
+opcional com OpenTelemetry/Jaeger, cobertura JaCoCo/Vitest, CI e ambientes
+locais com Docker Compose.
 
-Rotação de refresh tokens, recuperação de senha, checkout, pagamentos, estoque avançado,
-promoções, devoluções e relatórios ainda não estão implementados.
+Esses recursos representam a base técnica existente. Eles não significam que
+as novas ferramentas do assistente pessoal já estejam prontas.
 
 ## Arquitetura
 
 ```mermaid
 flowchart TD
-    U[Angular client] --> R[REST resources]
-    R --> A[Application services]
-    A --> D[Domain model]
-    A --> P[Repository and provider ports]
+    U[Proprietário] --> F[Frontend Angular]
+    F --> R[Recursos REST]
+    R --> A[Serviços de aplicação]
+    A --> D[Domínio]
+    A --> P[Portas de persistência e provedores]
     P --> DB[(PostgreSQL + pgvector)]
-    R --> S[JWT authentication and authorization]
-    A --> AI[LangChain4j AI service]
-    AI --> T[AI tools]
+    A --> AI[Serviço LangChain4j]
+    AI --> T[Ferramentas controladas]
     T --> A
-    AI --> O[NVIDIA NIM Cloud]
+    AI --> N[NVIDIA NIM Cloud]
 ```
 
-O fluxo de dependências é `presentation -> application -> domain`.
-A infraestrutura implementa as portas de persistência, segurança e integração de IA.
-As ferramentas de IA delegam aos serviços de aplicação, sem acessar o banco diretamente.
+O fluxo preferencial é `apresentação -> aplicação -> domínio`. A infraestrutura
+implementa as portas de persistência e integração. O LLM é um componente de
+apoio e não é fonte de verdade para autorização, ownership, preços, estoque,
+pedidos ou efeitos externos.
 
 ## Tecnologias
 
-- Java 21 and Quarkus 3.40.1 LTS;
-- REST, Jackson, Hibernate ORM/Panache, Bean Validation, and Flyway;
-- PostgreSQL 16 with pgvector;
-- SmallRye JWT and Argon2id password hashing;
-- LangChain4j with NVIDIA NIM Cloud for chat and the existing embedding provider;
-- Angular 22, TypeScript 6, RxJS, Vitest, and npm 11.
+- Java 21 e Quarkus 3.40.1 LTS;
+- REST, Jackson, Hibernate ORM/Panache, Bean Validation e Flyway;
+- PostgreSQL 16 com pgvector;
+- SmallRye JWT e Argon2id;
+- LangChain4j com NVIDIA NIM Cloud;
+- Angular 22, TypeScript 6, RxJS, Vitest e npm 11;
+- Micrometer, Prometheus, Grafana, OpenTelemetry e Jaeger;
+- JaCoCo para cobertura do backend.
 
 ## Pré-requisitos e configuração segura
 
 - JDK 21;
-- Docker Desktop and Docker Compose;
-- Node.js compatible with npm 11;
-- an NVIDIA API key for live AI flows;
-- locally generated RSA keys for JWT signing and verification.
+- Docker Desktop e Docker Compose;
+- Node.js compatível com npm 11;
+- chave da NVIDIA somente para fluxos reais de IA;
+- chaves RSA locais para assinatura e validação dos JWTs.
 
-Nunca versione `.env`, credenciais, tokens de acesso, chaves privadas ou chaves de API.
-Os valores abaixo são apenas placeholders locais e não devem ser substituídos por segredos reais no README.
-
-Chat uses NVIDIA NIM Cloud through LangChain4j's OpenAI-compatible adapter.
-This keeps the application code and `/api/chat` contract provider
-agnostic. Embeddings remain unchanged because existing pgvector data uses a
-1536-dimensional schema; changing embeddings is a separate future migration.
-
-Crie um arquivo `.env` não versionado na raiz:
+Nunca versione `.env`, senhas, tokens, chaves privadas, certificados ou chaves
+de API. Os valores abaixo são apenas placeholders locais:
 
 ```dotenv
 POSTGRES_DB=ecommerce
@@ -88,36 +103,24 @@ POSTGRES_PASSWORD=change-me-locally
 NVIDIA_API_KEY=set-locally
 ```
 
-For local JWT signing, provide the RSA key files expected by the backend
-(`privateKey.pem` and `publicKey.pem`) or configure
-`JWT_PRIVATE_KEY_LOCATION` and `JWT_PUBLIC_KEY_LOCATION`. The container stack
-uses `JWT_KEYS_DIR` to mount those files read-only.
+Crie `.env` na raiz sem adicioná-lo ao Git. Para o JWT, forneça `privateKey.pem`
+e `publicKey.pem` ou configure `JWT_PRIVATE_KEY_LOCATION`,
+`JWT_PUBLIC_KEY_LOCATION` e `JWT_KEYS_DIR` conforme o ambiente.
 
-## Como executar localmente
-
-Start and stop PostgreSQL with:
+## Execução local
 
 ```powershell
 docker compose up -d
-docker compose down
 ```
 
-Execute o backend no Windows:
+Backend:
 
 ```powershell
 cd backend/ai-ecommerce-assistant
-./mvnw.cmd quarkus:dev
+.\mvnw.cmd quarkus:dev
 ```
 
-The API is available at `http://localhost:8080`. The first administrator is
-created through the protected CLI command, not a public HTTP endpoint:
-
-```powershell
-./mvnw.cmd quarkus:run
-./mvnw.cmd quarkus:run -Dquarkus.args="--test-user"
-```
-
-Execute o frontend com:
+Frontend:
 
 ```powershell
 cd frontend/ai-ecommerce-assistant
@@ -125,178 +128,126 @@ npm ci
 npm start
 ```
 
-The frontend is available at `http://localhost:4200`.
+O backend ficará em `http://localhost:8080` e o frontend em
+`http://localhost:4200`. Para encerrar os serviços locais:
 
-## Execução com contêineres
+```powershell
+docker compose down
+```
 
-The `docker-compose.mvp.yml` stack requires external database credentials,
-`NVIDIA_API_KEY`, and `JWT_KEYS_DIR`.
+## Containers e observabilidade
 
 ```powershell
 cd backend/ai-ecommerce-assistant
-./mvnw.cmd package -DskipTests
+.\mvnw.cmd package -DskipTests
 cd ../..
 docker compose -f docker-compose.mvp.yml config
 docker compose -f docker-compose.mvp.yml up -d
 ```
 
-The backend health endpoints are `/q/health/live` and `/q/health/ready`.
+Health checks: `/q/health/live` e `/q/health/ready`.
 
-## Observabilidade local
-
-The backend exports Micrometer metrics in Prometheus format at
-`http://localhost:8080/q/metrics`. Start the local Prometheus and Grafana
-stack from the repository root with:
+Para métricas locais:
 
 ```powershell
 docker compose -f docker-compose.observability.yml up -d
 ```
 
-Prometheus is available at `http://localhost:9090` and Grafana at
-`http://localhost:3000` (`admin` / `admin` for this local-only setup). Grafana
-provisions the Prometheus datasource and the `AI E-Commerce Overview`
-dashboard automatically. The backend must already be running for Prometheus to
-scrape it.
+Prometheus fica em `http://localhost:9090`, Grafana em
+`http://localhost:3000` e as métricas do backend em
+`http://localhost:8080/q/metrics`.
 
-The application metrics use bounded tags only: operation names and fixed
-outcomes such as `success` or `failure`. They never include emails, tokens,
-prompts, document contents, private data, or unbounded identifiers. Tracing
-with OpenTelemetry/Jaeger is available as a separate local stack:
+Para tracing opcional:
 
 ```powershell
 docker compose -f docker-compose.tracing.yml up -d
 ```
 
-The Jaeger UI is available at `http://localhost:16686`. The backend sends
-OTLP/gRPC traces to `http://localhost:4317` by default; override
-`OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` when Jaeger is hosted elsewhere. REST
-requests are traced automatically by Quarkus, while chat classification,
-NVIDIA calls, and RAG processing receive explicit child spans. The existing
-`X-Request-ID` is attached as a bounded correlation attribute. Prompts,
-document content, credentials, tokens, emails, and provider keys are never
-added to spans. Test execution disables trace export so the automated suite
-remains independent of a running Jaeger instance; the local Jaeger stack is
-used for development and smoke validation.
+O Jaeger fica em `http://localhost:16686`. Prompts, documentos, credenciais,
+tokens, e-mails e dados privados não devem ser enviados para logs ou spans.
 
-## Principais contratos HTTP
+## Contratos HTTP existentes
 
-| Method | Route | Purpose |
+Estas rotas pertencem principalmente à fundação e-commerce e à infraestrutura
+atual. Novas capacidades do assistente receberão contratos próprios após as
+issues correspondentes:
+
+| Método | Rota | Função |
 | --- | --- | --- |
-| `POST` | `/api/auth/register` | Register a user with a `USER` role |
-| `POST` | `/api/auth/login` | Authenticate and obtain an access token |
-| `POST` | `/api/products` | Create a product as an administrator |
-| `GET` | `/api/products` | List products |
-| `GET` | `/api/products/{id}` | Retrieve a product |
-| `DELETE` | `/api/products/{id}` | Remove a product as an administrator |
-| `GET` | `/api/orders` | List orders owned by the authenticated user |
-| `GET` | `/api/orders/{id}` | Retrieve an authorized order |
-| `GET/POST` | `/api/conversations` | List or create owned conversations |
-| `POST` | `/api/chat?conversationId={id}` | Chat in an owned conversation |
-| `POST` | `/api/knowledge-documents` | Upload a document as an administrator |
-| `POST` | `/api/knowledge-documents/{id}/process` | Process a document synchronously |
-| `POST` | `/api/knowledge-documents/{id}/unpublish` | Unpublish a document |
-| `DELETE` | `/api/knowledge-documents/{id}` | Remove an unpublished document |
+| `POST` | `/api/auth/register` | Cadastrar usuário com papel `USER` |
+| `POST` | `/api/auth/login` | Autenticar e obter token |
+| `POST` | `/api/products` | Criar produto como administrador |
+| `GET` | `/api/products` | Listar produtos |
+| `GET` | `/api/products/{id}` | Consultar produto |
+| `DELETE` | `/api/products/{id}` | Remover produto como administrador |
+| `GET` | `/api/orders` | Listar pedidos autorizados |
+| `GET` | `/api/orders/{id}` | Consultar pedido autorizado |
+| `GET/POST` | `/api/conversations` | Listar ou criar conversas próprias |
+| `POST` | `/api/chat?conversationId={id}` | Conversar em conversa própria |
+| `POST` | `/api/knowledge-documents` | Enviar documento como administrador |
+| `POST` | `/api/knowledge-documents/{id}/process` | Processar documento |
+| `POST` | `/api/knowledge-documents/{id}/unpublish` | Despublicar documento |
+| `DELETE` | `/api/knowledge-documents/{id}` | Remover documento despublicado |
 
-The detailed contract is maintained in `specs/CONTRACT.md` and the relevant
-feature specifications under `.specs/`.
+Os contratos detalhados estão em `specs/CONTRACT.md` e nos documentos de
+feature dentro de `.specs/`.
 
-## Status da validação
+## Testes e validação
 
-The latest local validation recorded in the repository is:
-
-- frontend `npm run test:ci`: 51 tests passed in 17 files;
-- frontend `npm run coverage`: 51 tests passed; baseline coverage is 90.89%
-  statements, 92% branches, 75% functions, and 93.18% lines;
-- frontend `npm run typecheck` and `npm run format:check`: passed;
-- backend `mvnw.cmd -Pfull-validation verify`: 120 tests passed, 0 failed;
-- backend JaCoCo reports are generated during validation and uploaded by CI;
-- browser acceptance and live provider validation remain pending in the
-  assistant evaluation issue
-  [#80](https://github.com/Ivictors/ai-ecommerce-assistant/issues/80);
-- the authentication interface is implemented, with manual desktop and mobile
-  review retained as historical e-commerce validation; the new personal
-  assistant workspace is planned in
-  [#79](https://github.com/Ivictors/ai-ecommerce-assistant/issues/79).
-
-The current Maven profile executes database-backed integration tests through
-Surefire and intentionally skips Failsafe integration-test execution. Browser
-manual acceptance and live assistant quality validation are tracked in issue #80;
-test execution separation was implemented in issue #52. OpenTelemetry export
-is disabled in the test profile so automated tests do not require Jaeger or
-network access.
-
-Quality commands:
+Backend:
 
 ```powershell
 cd backend/ai-ecommerce-assistant
-.\mvnw.cmd verify
+.\mvnw.cmd test
+.\mvnw.cmd -Pintegration-tests test
 .\mvnw.cmd -Pfull-validation verify
+```
 
-cd ../../frontend/ai-ecommerce-assistant
+Frontend:
+
+```powershell
+cd frontend/ai-ecommerce-assistant
 npm run test:ci
 npm run coverage
 npm run typecheck
 npm run format:check
 ```
 
-Coverage is reported as a quality signal through JaCoCo for the backend and
-Vitest coverage for the frontend. It is used to identify critical paths that
-need stronger tests; no arbitrary global percentage gate is enforced yet.
-
-Every push to `main` and every pull request targeting `main` runs the GitHub
-Actions workflow in `.github/workflows/ci.yml`. It validates Java 21 with the
-PostgreSQL/pgvector service, Angular tests and production build, npm audit,
-formatting, TypeScript, Docker Compose configuration, and tracked-secret
-patterns. Reports are uploaded as workflow artifacts when available. The
-workflow does not deploy automatically and uses only CI-local database values;
-NVIDIA credentials are not required because the backend tests use provider
-placeholders and do not make live model calls.
-
-Run backend tests from `backend/ai-ecommerce-assistant`:
-
-```powershell
-# Testes unitários; não exigem PostgreSQL
-.\mvnw.cmd test
-
-# Testes de integração com banco; exigem PostgreSQL/pgvector
-.\mvnw.cmd -Pintegration-tests test
-
-# Todos os testes Quarkus no perfil de validação baseado em Surefire
-.\mvnw.cmd -Pfull-validation verify
-```
-
-The default `unit-tests` profile excludes database-backed classes explicitly so
-their static test setup cannot open a PostgreSQL connection before JUnit tag
-filtering. The `integration-tests` profile includes those classes deliberately.
-Failsafe remains reserved for future `@QuarkusIntegrationTest` execution of the
-packaged application.
+Os testes devem permanecer independentes de rede e credenciais reais. Smoke
+tests de provedores externos devem ser executados separadamente.
 
 ## Fluxo de engenharia
 
-The repository uses a lightweight issue-driven workflow for ongoing work. Each
-issue defines its scope and acceptance criteria, changes are
-made sequentially on `main`, and each issue receives an individual Conventional
-Commit. Existing specifications remain historical project context; new work
-does not create additional SLDD artifacts. Do not deploy production from this
-workflow.
+1. definir objetivo e critérios de aceite;
+2. revisar requisitos, riscos e limites;
+3. implementar uma issue por vez na branch `main`;
+4. criar commits individuais com Conventional Commits;
+5. executar testes e validações adequados;
+6. fazer code review antes do push;
+7. atualizar a documentação quando o comportamento mudar.
+
+Não são abertas branches ou pull requests neste fluxo pessoal. A produção não
+deve ser utilizada como destino direto do ambiente de desenvolvimento.
 
 ## Estrutura do repositório
 
 ```text
-backend/ai-ecommerce-assistant/  Quarkus application
-frontend/ai-ecommerce-assistant/ Angular application
-specs/                           contracts and development process
-.specs/                          feature specifications and evidence
-specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md  approved assistant direction
-docker-compose.yml               PostgreSQL and pgvector
-docker-compose.mvp.yml           local three-service container stack
-docker-compose.observability.yml Prometheus and Grafana
-docker-compose.tracing.yml       Jaeger and OTLP collector
+backend/ai-ecommerce-assistant/  Aplicação Quarkus
+frontend/ai-ecommerce-assistant/ Aplicação Angular
+specs/                           Contratos e processo de desenvolvimento
+.specs/                          Especificações e evidências das features
+docker-compose.yml               PostgreSQL e pgvector
+docker-compose.mvp.yml           Stack local da aplicação
+docker-compose.observability.yml Prometheus e Grafana
+docker-compose.tracing.yml       OpenTelemetry e Jaeger
 ```
 
 ## Estado atual
 
-The e-commerce foundation is suitable for repository-level review and local
-demonstration. The personal-assistant product is not production-ready yet.
-Product definition, sandbox security, workspace ownership, integrations,
-quality evaluation, and controlled delivery remain tracked in issues #68–#82.
+O produto está na fase de construção do sandbox do assistente pessoal. O
+contrato do produto e a política de segurança foram documentados nas issues
+#68 e #69. As próximas entregas são workspace/ownership, módulos de interesses,
+ferramentas controladas, orquestração, frontend do assistente, avaliação e
+preparação para uma futura entrega controlada.
+
+O projeto ainda não é um produto de produção para usuários externos.
