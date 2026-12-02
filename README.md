@@ -14,12 +14,16 @@ O objetivo atual é construir um assistente pessoal para ajudar o proprietário
 com estudos e projetos, empreendedorismo, carreira, IA, comunicação, carisma,
 posicionamento, cibersegurança autorizada, relacionamentos, livros,
 investimentos, pesquisa na web, agenda, inglês, refinamento de ideias, uso de
-tokens, tendências e e-mails.
+tokens, tendências e e-mails. A direção é inspirada em agentes pessoais como
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) e
+[Qlawkus](https://github.com/omatheusmesmo/Qlawkus), mas este projeto possui
+um escopo e uma arquitetura próprios.
 
-As capacidades estão sendo desenvolvidas por issues. As issues #68 e #69 já
-foram concluídas; as ferramentas do assistente ainda não estão todas
-implementadas. A próxima etapa é a
-[#70 — workspace pessoal e ownership](https://github.com/Ivictors/ai-ecommerce-assistant/issues/70).
+As capacidades são desenvolvidas por issues. A base de workspace, ownership,
+pesquisa web, agenda e coaching de inglês já foi implementada. A próxima
+entrega é o workspace de refinamento de ideias (#74), seguido por métricas de
+uso, tendências, e-mail, orquestração, frontend dedicado, avaliação e
+preparação para uma futura entrega controlada.
 
 O contrato do produto está em
 [`specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md`](specs/PERSONAL_ASSISTANT_PRODUCT_DIRECTION.md).
@@ -50,8 +54,21 @@ health checks, métricas Micrometer, dashboards Prometheus/Grafana, tracing
 opcional com OpenTelemetry/Jaeger, cobertura JaCoCo/Vitest, CI e ambientes
 locais com Docker Compose.
 
-Esses recursos representam a base técnica existente. Eles não significam que
-as novas ferramentas do assistente pessoal já estejam prontas.
+Além da base técnica, as seguintes capacidades do assistente já estão
+disponíveis: pesquisa web pública com atribuição de fonte, agenda com rascunho
+e confirmação, e coaching de inglês com modos estruturados. O refinamento de
+ideias e as demais capacidades da direção do produto ainda são entregues
+incrementalmente pelas issues abertas.
+
+## Referências e posicionamento
+
+Hermes Agent demonstra um runtime amplo, com CLI, múltiplos canais,
+ferramentas, memória, skills e automações. Qlawkus explora uma abordagem
+Quarkus/LangChain4j para um agente pessoal single-user, com memória, skills,
+mensageria e capacidades compostas. Este repositório não tenta reproduzir
+esses produtos: ele usa as ideias como referência para construir um sandbox
+menor, explicável e orientado ao proprietário, com confirmação explícita para
+efeitos colaterais e regras determinísticas no backend.
 
 ## Arquitetura
 
@@ -246,8 +263,9 @@ docker-compose.tracing.yml       OpenTelemetry e Jaeger
 
 O produto está na fase de construção do sandbox do assistente pessoal. O
 contrato do produto e a política de segurança foram documentados nas issues
-#68 e #69. As próximas entregas são workspace/ownership, módulos de interesses,
-ferramentas controladas, orquestração, frontend do assistente, avaliação e
-preparação para uma futura entrega controlada.
+#68 e #69. As entregas seguintes são refinamento de ideias, módulos de
+interesses, rastreamento de uso, tendências, e-mail, ferramentas controladas,
+orquestração, frontend do assistente, avaliação e preparação para uma futura
+entrega controlada.
 
 O projeto ainda não é um produto de produção para usuários externos.
