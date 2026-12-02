@@ -13,6 +13,7 @@ import com.victor.ecommerce.application.observability.ApplicationTracing;
 import com.victor.ecommerce.application.order.OrderService;
 import com.victor.ecommerce.application.product.ProductService;
 import com.victor.ecommerce.presentation.rest.chat.*;
+import com.victor.ecommerce.infrastructure.ai.dto.EnglishCoachingResponse;
 
 @ApplicationScoped
 public class ChatApplicationService {
@@ -72,6 +73,10 @@ public class ChatApplicationService {
     }
 
     public ChatResponse chat(Long conversationId, String message) {
+        return chat(conversationId, message, null);
+    }
+
+    public ChatResponse chat(Long conversationId, String message, EnglishCoachingOptions coachingOptions) {
 
         Conversation conversation = conversationService
                 .findByIdForUser(
@@ -81,6 +86,10 @@ public class ChatApplicationService {
 
         if (conversation == null) {
             throw new ConversationNotFoundException(conversationId);
+        }
+
+        if (coachingOptions != null) {
+            return recordChatResponse(ChatResponse.englishCoaching(coachEnglish(message, coachingOptions)));
         }
 
         var validatedIntent = intentValidator.validate(classify(message));
@@ -113,6 +122,28 @@ public class ChatApplicationService {
                 groundedMessage
         ));
         return recordChatResponse(response);
+    }
+
+    private EnglishCoachingData toCoachingData(EnglishCoachingResponse response) {
+        return new EnglishCoachingData(response.originalText(), response.correctedText(), response.explanation(),
+                response.alternatives() == null ? java.util.List.of() : response.alternatives(), response.classification());
+    }
+
+    private EnglishCoachingData coachEnglish(String message, EnglishCoachingOptions options) {
+        try {
+            EnglishCoachingResponse response = traceNvidia("english-coaching", () -> assistant.coachEnglish(
+                    message, options.mode().name(), options.intensity().name(), options.explanationLanguage().name()));
+            if (response == null || response.originalText() == null || response.correctedText() == null
+                    || response.explanation() == null) {
+                throw new AiServiceException("AI provider returned an invalid English coaching response",
+                        new IllegalStateException("Missing coaching fields"));
+            }
+            return toCoachingData(response);
+        } catch (AiServiceException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new AiServiceException("AI provider English coaching failed", exception);
+        }
     }
 
     private ChatResponse recordChatResponse(ChatResponse response) {

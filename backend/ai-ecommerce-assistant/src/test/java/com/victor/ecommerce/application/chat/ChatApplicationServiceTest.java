@@ -7,7 +7,9 @@ import com.victor.ecommerce.application.knowledge.RetrievedKnowledge;
 import com.victor.ecommerce.application.product.ProductService;
 import com.victor.ecommerce.application.order.OrderService;
 import com.victor.ecommerce.infrastructure.ai.dto.UserIntent;
+import com.victor.ecommerce.infrastructure.ai.dto.EnglishCoachingResponse;
 import com.victor.ecommerce.presentation.rest.chat.ChatResponseType;
+import com.victor.ecommerce.presentation.rest.chat.EnglishCoachingData;
 import com.victor.ecommerce.domain.conversation.Conversation;
 import com.victor.ecommerce.infrastructure.ai.EcommerceAssistant;
 import org.junit.jupiter.api.Test;
@@ -144,5 +146,50 @@ class ChatApplicationServiceTest {
         ChatApplicationService service = new ChatApplicationService(assistant, conversations, currentUser, retriever);
 
         assertThrows(AiServiceException.class, () -> service.chat(10L, "hello"));
+    }
+
+    @Test
+    void returnsStructuredCoachingForMixedLanguageInput() {
+        EcommerceAssistant assistant = mock(EcommerceAssistant.class);
+        ConversationService conversations = mock(ConversationService.class);
+        CurrentUserService currentUser = mock(CurrentUserService.class);
+        Conversation conversation = mock(Conversation.class);
+        when(conversation.getId()).thenReturn(10L);
+        when(currentUser.getUserId()).thenReturn(7L);
+        when(conversations.findByIdForUser(10L, 7L)).thenReturn(Optional.of(conversation));
+        when(assistant.coachEnglish("I am estudando Java", "CORRECTION", "BALANCED", "PORTUGUESE"))
+                .thenReturn(new EnglishCoachingResponse("I am estudando Java", "I am studying Java",
+                        "The verb should be in English here.", List.of("I am learning Java."), "GRAMMAR_CORRECTION"));
+
+        ChatApplicationService service = new ChatApplicationService(assistant, conversations, currentUser);
+
+        var response = service.chat(10L, "I am estudando Java",
+                new EnglishCoachingOptions(EnglishCoachingMode.CORRECTION, EnglishCorrectionIntensity.BALANCED,
+                        EnglishExplanationLanguage.PORTUGUESE));
+
+        assertEquals(ChatResponseType.ENGLISH_COACHING, response.type());
+        assertEquals("I am studying Java", ((EnglishCoachingData) response.data()).correctedText());
+        verify(assistant).coachEnglish("I am estudando Java", "CORRECTION", "BALANCED", "PORTUGUESE");
+    }
+
+    @Test
+    void preservesUncertaintyClassificationInsteadOfTurningItIntoAnAbsoluteRule() {
+        EcommerceAssistant assistant = mock(EcommerceAssistant.class);
+        ConversationService conversations = mock(ConversationService.class);
+        CurrentUserService currentUser = mock(CurrentUserService.class);
+        Conversation conversation = mock(Conversation.class);
+        when(conversation.getId()).thenReturn(10L);
+        when(currentUser.getUserId()).thenReturn(7L);
+        when(conversations.findByIdForUser(10L, 7L)).thenReturn(Optional.of(conversation));
+        when(assistant.coachEnglish("Could be acceptable?", "CONVERSATION", "GENTLE", "ENGLISH"))
+                .thenReturn(new EnglishCoachingResponse("Could be acceptable?", "Could be acceptable?",
+                        "This depends on context and style.", List.of(), "UNCERTAIN"));
+
+        var response = new ChatApplicationService(assistant, conversations, currentUser).chat(10L,
+                "Could be acceptable?", new EnglishCoachingOptions(EnglishCoachingMode.CONVERSATION,
+                        EnglishCorrectionIntensity.GENTLE,
+                        EnglishExplanationLanguage.ENGLISH));
+
+        assertEquals("UNCERTAIN", ((EnglishCoachingData) response.data()).classification());
     }
 }
