@@ -4,9 +4,9 @@ import com.victor.ecommerce.application.chat.ChatApplicationService;
 import jakarta.ws.rs.BadRequestException;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ChatResourceTest {
 
@@ -21,5 +21,12 @@ class ChatResourceTest {
         );
 
         verifyNoInteractions(chatService);
+    }
+
+    @Test
+    void rejectsUnsupportedChatMode() {
+        ChatResource resource = new ChatResource(mock(ChatApplicationService.class));
+
+        assertThrows(BadRequestException.class, () -> resource.chat(1L, "hello", "UNKNOWN", null, null, null));
     }
 }

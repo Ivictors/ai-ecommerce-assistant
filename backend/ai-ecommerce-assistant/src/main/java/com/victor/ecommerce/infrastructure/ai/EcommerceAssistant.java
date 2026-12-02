@@ -1,6 +1,7 @@
 package com.victor.ecommerce.infrastructure.ai;
 
 import com.victor.ecommerce.infrastructure.ai.dto.UserIntent;
+import com.victor.ecommerce.infrastructure.ai.dto.EnglishCoachingResponse;
 import com.victor.ecommerce.infrastructure.ai.tools.OrderTool;
 import com.victor.ecommerce.infrastructure.ai.tools.ProductTool;
 import com.victor.ecommerce.infrastructure.ai.tools.AgendaTool;
@@ -72,4 +73,18 @@ public interface EcommerceAssistant {
             {message}
             """)
     UserIntent classify(String message);
+
+    @UserMessage("""
+            Act as an English language coach for the owner.
+            Return a structured result and never present uncertain linguistic claims as absolute rules.
+            Preserve the original text exactly. Distinguish grammar correction from style suggestions.
+            If the text is already acceptable, keep correctedText equal to originalText and explain that
+            alternatives are optional. Use the requested explanation language.
+
+            Text: {message}
+            Coaching mode: {mode}
+            Correction intensity: {intensity}
+            Explanation language: {explanationLanguage}
+            """)
+    EnglishCoachingResponse coachEnglish(String message, String mode, String intensity, String explanationLanguage);
 }

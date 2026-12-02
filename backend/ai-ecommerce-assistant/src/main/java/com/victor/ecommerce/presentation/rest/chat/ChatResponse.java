@@ -22,6 +22,10 @@ public record ChatResponse(
         return new ChatResponse(ChatResponseType.POLICY_INFORMATION, "1", message, data);
     }
 
+    public static ChatResponse englishCoaching(EnglishCoachingData data) {
+        return new ChatResponse(ChatResponseType.ENGLISH_COACHING, "1", data.explanation(), data);
+    }
+
     public static ChatResponse fallback(String message) {
         return new ChatResponse(ChatResponseType.FALLBACK, "1", message, null);
     }

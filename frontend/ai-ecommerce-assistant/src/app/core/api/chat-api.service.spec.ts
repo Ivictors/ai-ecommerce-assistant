@@ -26,4 +26,20 @@ describe('ChatApiService', () => {
     expect(request.request.body).toBe('hello');
     request.flush({ type: 'TEXT', schemaVersion: '1', message: 'Hi', data: null });
   });
+
+  it('sends the selected English coaching options', () => {
+    service
+      .send(7, 'I am learning', {
+        mode: 'ENGLISH_COACHING',
+        coachingMode: 'CORRECTION',
+        correctionIntensity: 'GENTLE',
+        explanationLanguage: 'PORTUGUESE',
+      })
+      .subscribe();
+
+    const request = http.expectOne(
+      '/api/chat?conversationId=7&mode=ENGLISH_COACHING&coachingMode=CORRECTION&correctionIntensity=GENTLE&explanationLanguage=PORTUGUESE',
+    );
+    request.flush({ type: 'ENGLISH_COACHING', schemaVersion: '1', message: 'Ok', data: null });
+  });
 });
