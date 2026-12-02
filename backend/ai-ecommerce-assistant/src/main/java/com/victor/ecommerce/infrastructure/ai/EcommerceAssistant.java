@@ -3,6 +3,7 @@ package com.victor.ecommerce.infrastructure.ai;
 import com.victor.ecommerce.infrastructure.ai.dto.UserIntent;
 import com.victor.ecommerce.infrastructure.ai.tools.OrderTool;
 import com.victor.ecommerce.infrastructure.ai.tools.ProductTool;
+import com.victor.ecommerce.infrastructure.ai.tools.AgendaTool;
 import com.victor.ecommerce.infrastructure.research.WebSearchTool;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
@@ -47,7 +48,8 @@ public interface EcommerceAssistant {
     @ToolBox({
             ProductTool.class,
             OrderTool.class,
-            WebSearchTool.class
+            WebSearchTool.class,
+            AgendaTool.class
     })
     @UserMessage("{message}")
     String chat(@MemoryId String memoryId, String message);
