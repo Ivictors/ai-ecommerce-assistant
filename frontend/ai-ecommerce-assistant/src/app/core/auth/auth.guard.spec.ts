@@ -5,10 +5,13 @@ import { authGuard } from './auth.guard';
 
 describe('authGuard', () => {
   beforeEach(() => {
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [AuthService, provideRouter([])],
     });
   });
+
+  afterEach(() => sessionStorage.clear());
 
   it('T-003-T4 AC-007 redirects an unauthenticated user to login', () => {
     const result = TestBed.runInInjectionContext(() => authGuard({} as never, {} as never));
