@@ -14,6 +14,7 @@ import com.victor.ecommerce.application.order.OrderService;
 import com.victor.ecommerce.application.product.ProductService;
 import com.victor.ecommerce.presentation.rest.chat.*;
 import com.victor.ecommerce.infrastructure.ai.dto.EnglishCoachingResponse;
+import com.victor.ecommerce.infrastructure.ai.dto.IdeaRefinementResponse;
 
 @ApplicationScoped
 public class ChatApplicationService {
@@ -77,6 +78,11 @@ public class ChatApplicationService {
     }
 
     public ChatResponse chat(Long conversationId, String message, EnglishCoachingOptions coachingOptions) {
+        return chat(conversationId, message, coachingOptions, false);
+    }
+
+    public ChatResponse chat(Long conversationId, String message, EnglishCoachingOptions coachingOptions,
+                             boolean ideaRefinement) {
 
         Conversation conversation = conversationService
                 .findByIdForUser(
@@ -90,6 +96,10 @@ public class ChatApplicationService {
 
         if (coachingOptions != null) {
             return recordChatResponse(ChatResponse.englishCoaching(coachEnglish(message, coachingOptions)));
+        }
+
+        if (ideaRefinement) {
+            return recordChatResponse(ChatResponse.ideaRefinement(refineIdea(message)));
         }
 
         var validatedIntent = intentValidator.validate(classify(message));
@@ -143,6 +153,21 @@ public class ChatApplicationService {
             throw exception;
         } catch (RuntimeException exception) {
             throw new AiServiceException("AI provider English coaching failed", exception);
+        }
+    }
+
+    private IdeaRefinementData refineIdea(String message) {
+        try {
+            IdeaRefinementResponse response = traceNvidia("idea-refinement", () -> assistant.refineIdea(message));
+            if (response == null || response.summary() == null || response.summary().isBlank()) {
+                throw new AiServiceException("AI provider returned an invalid idea refinement response",
+                        new IllegalStateException("Missing refinement summary"));
+            }
+            return IdeaRefinementData.from(response);
+        } catch (AiServiceException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new AiServiceException("AI provider idea refinement failed", exception);
         }
     }
 

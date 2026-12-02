@@ -2,6 +2,7 @@ package com.victor.ecommerce.infrastructure.ai;
 
 import com.victor.ecommerce.infrastructure.ai.dto.UserIntent;
 import com.victor.ecommerce.infrastructure.ai.dto.EnglishCoachingResponse;
+import com.victor.ecommerce.infrastructure.ai.dto.IdeaRefinementResponse;
 import com.victor.ecommerce.infrastructure.ai.tools.OrderTool;
 import com.victor.ecommerce.infrastructure.ai.tools.ProductTool;
 import com.victor.ecommerce.infrastructure.ai.tools.AgendaTool;
@@ -87,4 +88,16 @@ public interface EcommerceAssistant {
             Explanation language: {explanationLanguage}
             """)
     EnglishCoachingResponse coachEnglish(String message, String mode, String intensity, String explanationLanguage);
+
+    @UserMessage("""
+            Help the owner refine an idea without making decisions on their behalf.
+            Return a structured result with a concise summary, typed suggestions using only
+            IDEA, OBJECTIVE, ASSUMPTION, DECISION, RISK, OPTION, or NEXT_ACTION, and unresolved questions.
+            Clearly separate suggestions from facts provided by the owner. Do not give authoritative
+            financial, legal, medical, or employment advice. Never claim that a suggestion was approved.
+
+            Rough idea:
+            {message}
+            """)
+    IdeaRefinementResponse refineIdea(String message);
 }

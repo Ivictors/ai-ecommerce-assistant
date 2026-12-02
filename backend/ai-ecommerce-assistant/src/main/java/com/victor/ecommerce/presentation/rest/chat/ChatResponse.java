@@ -26,6 +26,10 @@ public record ChatResponse(
         return new ChatResponse(ChatResponseType.ENGLISH_COACHING, "1", data.explanation(), data);
     }
 
+    public static ChatResponse ideaRefinement(IdeaRefinementData data) {
+        return new ChatResponse(ChatResponseType.IDEA_REFINEMENT, "1", data.summary(), data);
+    }
+
     public static ChatResponse fallback(String message) {
         return new ChatResponse(ChatResponseType.FALLBACK, "1", message, null);
     }

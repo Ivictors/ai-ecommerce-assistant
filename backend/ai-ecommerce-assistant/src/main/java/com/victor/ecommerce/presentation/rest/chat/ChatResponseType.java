@@ -6,5 +6,6 @@ public enum ChatResponseType {
     ORDER_STATUS,
     POLICY_INFORMATION,
     ENGLISH_COACHING,
+    IDEA_REFINEMENT,
     FALLBACK
 }

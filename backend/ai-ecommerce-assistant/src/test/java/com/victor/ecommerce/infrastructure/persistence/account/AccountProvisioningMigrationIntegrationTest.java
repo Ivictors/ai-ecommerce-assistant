@@ -72,7 +72,7 @@ class AccountProvisioningMigrationIntegrationTest {
         assertEquals(7, count("products"));
         assertEquals("NO", passwordHashIsNullable());
         assertTrue(tableExists("account_provisioning_audit"));
-        assertEquals("10", flyway(null).info().current().getVersion().getVersion());
+        assertEquals("11", flyway(null).info().current().getVersion().getVersion());
     }
 
     @Test

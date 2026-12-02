@@ -39,7 +39,9 @@ public class ChatResource {
             throw new BadRequestException("conversationId is required");
         }
 
-        return chatService.chat(conversationId, message, coachingOptions(mode, coachingMode, correctionIntensity, explanationLanguage));
+        return chatService.chat(conversationId, message,
+                coachingOptions(mode, coachingMode, correctionIntensity, explanationLanguage),
+                "IDEA_REFINEMENT".equalsIgnoreCase(mode));
     }
 
     public ChatResponse chat(Long conversationId, String message) {
@@ -48,6 +50,7 @@ public class ChatResource {
 
     private EnglishCoachingOptions coachingOptions(String mode, String coachingMode, String intensity, String language) {
         if (mode == null || mode.isBlank()) return null;
+        if ("IDEA_REFINEMENT".equalsIgnoreCase(mode)) return null;
         if (!"ENGLISH_COACHING".equalsIgnoreCase(mode)) {
             throw new BadRequestException("Unsupported chat mode");
         }
